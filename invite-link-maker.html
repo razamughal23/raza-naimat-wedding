@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raza &amp; Naimat — Invite Link Maker</title>
+<style>
+  :root{
+    --ivory:#f7efe0; --card:#fffdf8; --gold:#a87e2f; --gold-soft:#d9b45c;
+    --maroon:#7a1220; --maroon-dark:#5d0d18;
+    --ink:#33261a; --muted:#7d6c52; --rose:#a83240;
+    --line:#ddc894;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--ivory); color: var(--ink);
+    padding: 0 14px 60px;
+  }
+  .wrap{max-width:560px; margin:0 auto;}
+  header{
+    text-align:center; margin: 0 -14px 22px; padding: 28px 16px 24px;
+    background: linear-gradient(160deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    border-bottom: 4px solid var(--gold-soft);
+  }
+  header .mono{font-size:16px; letter-spacing:5px; color:var(--gold-soft);}
+  header h1{font-size:29px; font-weight:normal; margin:7px 0 5px; color:#fdf6e3;}
+  header p{font-size:14.5px; color:#ecd9ac; font-style:italic;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:20px 18px; box-shadow:0 4px 18px rgba(150,120,60,.08); margin-bottom:18px;
+  }
+  label.lbl{display:block; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:var(--maroon); font-weight:bold; margin-bottom:8px;}
+  select{
+    width:100%; padding:13px 14px; font-size:17px; font-family:inherit;
+    border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink);
+  }
+  input[type=text]{
+    width:100%; padding:13px 14px; font-size:17px; font-family:inherit;
+    border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink);
+  }
+  input[type=text]:focus{outline:2px solid var(--gold-soft); border-color:var(--gold-soft);}
+  .days{display:flex; flex-direction:column; gap:10px; margin-top:4px;}
+  .day{
+    display:flex; align-items:center; gap:12px; border:1px solid var(--line);
+    border-radius:10px; padding:12px 14px; cursor:pointer; background:#fff;
+  }
+  .day input{width:20px; height:20px; accent-color:var(--gold); cursor:pointer;}
+  .day .t{font-size:16px;}
+  .day .d{font-size:13px; color:var(--muted); margin-left:auto; text-align:right;}
+  .linkbox{
+    margin-top:16px; background:#f7f1e1; border:1px dashed var(--gold-soft);
+    border-radius:10px; padding:12px 14px; font-size:13.5px; word-break:break-all;
+    color:#6b5a35; min-height:44px;
+  }
+  .btns{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  button{
+    flex:1; min-width:130px; padding:13px 10px; font-size:15px; font-family:inherit;
+    border-radius:10px; border:1px solid var(--maroon); cursor:pointer;
+    background:var(--maroon); color:#fff; letter-spacing:.4px;
+  }
+  button.ghost{background:#fff; color:var(--maroon);}
+  button.wa{background:#1fa855; border-color:#1fa855;}
+  button:active{transform:scale(.98);}
+  .hint{font-size:13px; color:var(--muted); text-align:center; margin-top:10px; font-style:italic;}
+  h2.list-title{font-size:19px; font-weight:normal; text-align:center; margin:6px 0 12px;}
+  .guest{
+    border:1px solid var(--line); border-radius:12px; padding:13px 14px; margin-bottom:10px; background:#fff;
+  }
+  .guest .nm{font-size:16.5px;}
+  .guest .ev{font-size:13px; color:var(--rose); margin:3px 0 9px;}
+  .guest .row{display:flex; gap:8px;}
+  .guest button{flex:1; padding:9px 6px; font-size:13.5px; min-width:0;}
+  .guest button.del{flex:0 0 64px; background:#fff; color:#b0564f; border-color:#d9a49e;}
+  .empty{text-align:center; color:var(--muted); font-style:italic; font-size:14px; padding:8px 0;}
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
+    background:#3d3428; color:#fff; padding:11px 22px; border-radius:30px; font-size:14.5px;
+    opacity:0; pointer-events:none; transition:all .3s;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mono">R &amp; N</div>
+    <h1>Invite Link Maker</h1>
+    <p>Raza Sabir &amp; Naimat Maqsood — 28 Jan to 2 Feb 2027</p>
+  </header>
+
+  <div class="card">
+    <label class="lbl" for="gname">Guest name</label>
+    <input type="text" id="gname" placeholder="e.g. Ahmed Raza" autocomplete="off">
+    <div style="height:16px"></div>
+    <label class="lbl">Which functions?</label>
+    <div class="days">
+      <label class="day"><input type="checkbox" id="d-mehndi" checked><span class="t">Nikkah &amp; Mehndi</span><span class="d">Thu 28 Jan</span></label>
+      <label class="day"><input type="checkbox" id="d-barat" checked><span class="t">Barat</span><span class="d">Sat 30 Jan</span></label>
+      <label class="day"><input type="checkbox" id="d-walima" checked><span class="t">Walima</span><span class="d">Tue 2 Feb</span></label>
+    </div>
+    <div style="height:16px"></div>
+    <label class="lbl" for="party">How many guests?</label>
+    <select id="party">
+      <option value="1">1 person</option>
+      <option value="2" selected>2 persons</option>
+      <option value="3">3 persons</option>
+      <option value="4">4 persons</option>
+      <option value="5">5 persons</option>
+      <option value="6">6 persons</option>
+      <option value="family">With Family</option>
+    </select>
+    <div class="linkbox" id="linkbox">Type a name and tick the days — the personal link appears here.</div>
+    <div class="btns">
+      <button id="copyBtn">Copy Link</button>
+      <button class="wa" id="waBtn">Send on WhatsApp</button>
+      <button class="ghost" id="saveBtn">Save to List</button>
+    </div>
+    <p class="hint">The guest only sees the functions you tick. All three ticked = the full card.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="list-title">My Guest List</h2>
+    <div id="list"><p class="empty">No guests saved yet.</p></div>
+  </div>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+  var BASE = "https://raza-naimat-wedding.vercel.app/";
+  var EVENTS = [
+    { id: "mehndi", label: "Nikkah & Mehndi" },
+    { id: "barat",  label: "Barat" },
+    { id: "walima", label: "Walima" }
+  ];
+  var nameEl = document.getElementById("gname");
+  var boxEl  = document.getElementById("linkbox");
+  var listEl = document.getElementById("list");
+  var toastEl= document.getElementById("toast");
+
+  function picked() {
+    return EVENTS.filter(function (e) { return document.getElementById("d-" + e.id).checked; })
+                 .map(function (e) { return e.id; });
+  }
+  function buildLink(name, evts) {
+    var q = [];
+    if (name) q.push("to=" + encodeURIComponent(name));
+    if (evts.length && evts.length < 3) q.push("events=" + evts.join(","));
+    return BASE + (q.length ? "?" + q.join("&") : "");
+  }
+  function evLabel(evts) {
+    if (!evts.length || evts.length === 3) return "All functions";
+    return EVENTS.filter(function (e) { return evts.indexOf(e.id) !== -1; })
+                 .map(function (e) { return e.label; }).join(" + ");
+  }
+  function partyLabel(p) {
+    if (p === "family") return "With Family";
+    var n = parseInt(p, 10) || 1;
+    return n + (n === 1 ? " person" : " persons");
+  }
+  function current() {
+    return { name: nameEl.value.trim(), evts: picked(), party: document.getElementById("party").value };
+  }
+  function refresh() {
+    var c = current();
+    boxEl.textContent = c.name ? buildLink(c.name, c.evts)
+                               : "Type a name and tick the days — the personal link appears here.";
+  }
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    setTimeout(function () { toastEl.classList.remove("show"); }, 1600);
+  }
+  function copyText(t, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast(msg); }, function () { fallbackCopy(t, msg); });
+    } else fallbackCopy(t, msg);
+  }
+  function fallbackCopy(t, msg) {
+    var ta = document.createElement("textarea");
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(msg); } catch (e) { toast("Copy failed — long-press the link"); }
+    document.body.removeChild(ta);
+  }
+  function waSend(name, evts, party) {
+    var partyLine = party === "family"
+      ? "You are warmly invited along with your family."
+      : "We have reserved " + (parseInt(party, 10) || 1) + (parseInt(party, 10) === 1 ? " seat" : " seats") + " for you.";
+    var msg = "Assalam-o-Alaikum " + (name || "") + ",\n\n" +
+      "You are cordially invited to the wedding of Raza Sabir & Naimat Maqsood.\n" +
+      partyLine + "\n" +
+      "Your personal invitation card: " + buildLink(name, evts) + "\n\n" +
+      "We look forward to celebrating with you.";
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  /* ---- saved guest list (this device only) ---- */
+  var KEY = "rn_guest_links_v1";
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function store(l) { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {} }
+  function render() {
+    var l = load();
+    if (!l.length) { listEl.innerHTML = '<p class="empty">No guests saved yet.</p>'; return; }
+    listEl.innerHTML = "";
+    l.forEach(function (g, i) {
+      var d = document.createElement("div"); d.className = "guest";
+      var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = g.name;
+      var ev = document.createElement("div"); ev.className = "ev"; ev.textContent = evLabel(g.evts) + "  ·  " + partyLabel(g.party || "2");
+      var row = document.createElement("div"); row.className = "row";
+      var b1 = document.createElement("button"); b1.textContent = "Copy Link";
+      b1.onclick = function () { copyText(buildLink(g.name, g.evts), "Link copied"); };
+      var b2 = document.createElement("button"); b2.className = "wa"; b2.textContent = "WhatsApp";
+      b2.onclick = function () { waSend(g.name, g.evts, g.party || "2"); };
+      var b3 = document.createElement("button"); b3.className = "del"; b3.textContent = "Delete";
+      b3.onclick = function () { var l2 = load(); l2.splice(i, 1); store(l2); render(); };
+      row.appendChild(b1); row.appendChild(b2); row.appendChild(b3);
+      d.appendChild(nm); d.appendChild(ev); d.appendChild(row);
+      listEl.appendChild(d);
+    });
+  }
+
+  nameEl.addEventListener("input", refresh);
+  EVENTS.forEach(function (e) { document.getElementById("d-" + e.id).addEventListener("change", refresh); });
+  document.getElementById("copyBtn").onclick = function () {
+    var c = current(); if (!c.name) { toast("Pehle guest ka naam likho"); return; }
+    copyText(buildLink(c.name, c.evts), "Link copied");
+  };
+  document.getElementById("waBtn").onclick = function () {
+    var c = current(); if (!c.name) { toast("Pehle guest ka naam likho"); return; }
+    waSend(c.name, c.evts, c.party);
+  };
+  document.getElementById("saveBtn").onclick = function () {
+    var c = current(); if (!c.name) { toast("Pehle guest ka naam likho"); return; }
+    var l = load(); l.push(c); store(l); render(); toast("Saved to list");
+    nameEl.value = ""; refresh(); nameEl.focus();
+  };
+  refresh(); render();
+</script>
+</body>
+</html>
