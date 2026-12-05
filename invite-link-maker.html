@@ -142,11 +142,14 @@
     return EVENTS.filter(function (e) { return document.getElementById("d-" + e.id).checked; })
                  .map(function (e) { return e.id; });
   }
-  function buildLink(name, evts) {
-    var q = [];
-    if (name) q.push("to=" + encodeURIComponent(name));
-    if (evts.length && evts.length < 3) q.push("events=" + evts.join(","));
-    return BASE + (q.length ? "?" + q.join("&") : "");
+  function buildLink(name, evts, party) {
+    if (!name) return BASE;
+    /* One hidden code carries name + days + party size,
+       so the shared link never shows them. */
+    var raw = name + "|" + evts.join(",") + "|" + (party || "2");
+    var code = btoa(unescape(encodeURIComponent(raw)))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return BASE + "?c=" + code;
   }
   function evLabel(evts) {
     if (!evts.length || evts.length === 3) return "All functions";
@@ -163,7 +166,7 @@
   }
   function refresh() {
     var c = current();
-    boxEl.textContent = c.name ? buildLink(c.name, c.evts)
+    boxEl.textContent = c.name ? buildLink(c.name, c.evts, c.party)
                                : "Type a name and tick the days — the personal link appears here.";
   }
   function toast(msg) {
@@ -188,7 +191,7 @@
     var msg = "Assalam-o-Alaikum " + (name || "") + ",\n\n" +
       "You are cordially invited to the wedding of Raza Sabir & Naimat Maqsood.\n" +
       partyLine + "\n" +
-      "Your personal invitation card: " + buildLink(name, evts) + "\n\n" +
+      "Your personal invitation card: " + buildLink(name, evts, party) + "\n\n" +
       "We look forward to celebrating with you.";
     window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
   }
@@ -207,7 +210,7 @@
       var ev = document.createElement("div"); ev.className = "ev"; ev.textContent = evLabel(g.evts) + "  ·  " + partyLabel(g.party || "2");
       var row = document.createElement("div"); row.className = "row";
       var b1 = document.createElement("button"); b1.textContent = "Copy Link";
-      b1.onclick = function () { copyText(buildLink(g.name, g.evts), "Link copied"); };
+      b1.onclick = function () { copyText(buildLink(g.name, g.evts, g.party || "2"), "Link copied"); };
       var b2 = document.createElement("button"); b2.className = "wa"; b2.textContent = "WhatsApp";
       b2.onclick = function () { waSend(g.name, g.evts, g.party || "2"); };
       var b3 = document.createElement("button"); b3.className = "del"; b3.textContent = "Delete";
@@ -222,7 +225,7 @@
   EVENTS.forEach(function (e) { document.getElementById("d-" + e.id).addEventListener("change", refresh); });
   document.getElementById("copyBtn").onclick = function () {
     var c = current(); if (!c.name) { toast("Pehle guest ka naam likho"); return; }
-    copyText(buildLink(c.name, c.evts), "Link copied");
+    copyText(buildLink(c.name, c.evts, c.party), "Link copied");
   };
   document.getElementById("waBtn").onclick = function () {
     var c = current(); if (!c.name) { toast("Pehle guest ka naam likho"); return; }

@@ -939,6 +939,13 @@
         font-size: 1.3rem;
         color: #9c5a67;
       }
+      .party-line {
+        margin: 8px 0 0;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: 1.12rem;
+        color: #a07c2c;
+      }
       .greeting[hidden] {
         display: none;
       }
@@ -2569,6 +2576,7 @@
             </p>
 
             <p class="greeting" id="greeting" hidden></p>
+            <p class="party-line" id="partyLine" hidden></p>
             <p class="invite-line" id="inviteLine">
               request the honour of your presence at the wedding of
             </p>
@@ -3291,6 +3299,17 @@
     <script>
       (function () {
         var params = new URLSearchParams(window.location.search);
+
+        /* ---- Short private links: ?c=<code> hides name / events / party ---- */
+        var cName = "", cEvents = "", cParty = "";
+        var cParam = params.get("c");
+        if (cParam) {
+          try {
+            var cDec = decodeURIComponent(escape(atob(cParam.replace(/-/g, "+").replace(/_/g, "/"))));
+            var cParts = cDec.split("|");
+            cName = cParts[0] || ""; cEvents = cParts[1] || ""; cParty = cParts[2] || "";
+          } catch (e) { /* ignore bad code */ }
+        }
         var reduceMotion =
           window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3306,6 +3325,7 @@
         var eventsParam = (
           params.get("events") ||
           params.get("for") ||
+          cEvents ||
           ""
         ).toLowerCase();
         var visible = VALID.slice();
@@ -3329,7 +3349,7 @@
             visible.push("barat");
         }
 
-        var guest = (params.get("to") || params.get("guest") || "").trim();
+        var guest = (params.get("to") || params.get("guest") || cName || "").trim();
         if (guest) {
           var g = document.getElementById("greeting");
           g.textContent = "Dear " + guest + ",";
@@ -3337,6 +3357,19 @@
           var cg = document.getElementById("coverGuest");
           cg.textContent = "Especially for " + guest;
           cg.hidden = false;
+        }
+
+        /* ---- Party size on the card: ?party=2 or ?party=family ---- */
+        var party = (params.get("party") || cParty || "").toLowerCase().trim();
+        if (party) {
+          var pl = document.getElementById("partyLine");
+          if (party === "family") {
+            pl.textContent = "You are warmly invited along with your family.";
+          } else {
+            var pn = parseInt(party, 10);
+            if (pn > 0) pl.textContent = "We have reserved " + pn + (pn === 1 ? " seat" : " seats") + " for you.";
+          }
+          if (pl.textContent) pl.hidden = false;
         }
 
         var walimaOnly = visible.length === 1 && visible[0] === "walima";
